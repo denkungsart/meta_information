@@ -3,7 +3,9 @@ module MetaInformation
     self.inheritance_column = nil
     self.table_name = "meta_informations"
 
-    serialize(:data, JSON) unless columns_hash["data"].type.in?([:json, :jsonb])
+    unless connection.native_database_types.include?(:json) || connection.native_database_types.include?(:jsonb)
+      serialize(:data, JSON)
+    end
 
     belongs_to :owner, polymorphic: true, inverse_of: :meta_informations
   end
