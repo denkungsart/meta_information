@@ -23,6 +23,9 @@ video.transcoder_response # { "job_id" => "XXX", ... }
 The information is serialized as JSON.
 
 ## Changelog
+### 0.2.0 (2026-02-03)
+* Don't connect to DB when loading model.
+
 ### 0.1.0 (2019-06-03)
 * initial release
 
